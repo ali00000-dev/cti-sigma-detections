@@ -1,0 +1,38 @@
+title: Linux Botnet Payload Download and Execution in Temporary Directory
+id: 5e2b7a99-3456-4f78-b901-23456789abcd
+status: experimental
+description: Detects downloading and executing binaries from /tmp or /var/tmp via wget or curl, typical of Mirai and IoT botnet dropper chains observed on URLhaus.
+author: Ali Ahmed
+date: 2026/12/22
+references:
+    - https://attack.mitre.org/techniques/T1105/
+    - https://attack.mitre.org/techniques/T1059/004/
+tags:
+    - attack.command_and_control
+    - attack.execution
+    - attack.t1105
+    - attack.t1059.004
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_shell:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/ash'
+    selection_download:
+        CommandLine|contains:
+            - 'wget http'
+            - 'curl -O'
+            - 'curl -s'
+    selection_exec:
+        CommandLine|contains:
+            - 'chmod +x'
+            - 'chmod 777'
+            - '/tmp/'
+            - '/var/tmp/'
+    condition: selection_shell and selection_download and selection_exec
+falsepositives:
+    - Automated container provisioning or deployment scripts
+level: high
