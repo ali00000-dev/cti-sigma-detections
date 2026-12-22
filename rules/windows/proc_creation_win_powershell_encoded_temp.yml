@@ -1,0 +1,32 @@
+title: Suspicious Encoded PowerShell Execution from Temp or AppData
+id: 7a8b9c10-1234-4abc-9def-0123456789ab
+status: experimental
+description: Detects encoded PowerShell execution initiated from temporary or AppData directories, commonly observed in AsyncRAT and stealer delivery chains.
+author: Ali Ahmed
+date: 2026/12/22
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_cli:
+        CommandLine|contains:
+            - ' -enc '
+            - ' -EncodedCommand '
+            - ' -w hidden '
+    selection_path:
+        CommandLine|contains:
+            - '\AppData\Local\Temp\'
+            - '\Users\Public\'
+    condition: selection_img and selection_cli and selection_path
+falsepositives:
+    - Legitimate administrative deployment scripts running from temporary folders
+level: high
