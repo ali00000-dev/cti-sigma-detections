@@ -1,0 +1,22 @@
+title: Android RAT C2 Communication via Cloud Pages Infrastructure
+id: 4d92b7a1-6c3e-4f8b-92a1-7e5c4b1d8f30
+status: experimental
+description: Detects outbound network connections from Android app_process64 to suspicious cloud-hosted phishing and C2 endpoints associated with BTMOB RAT campaigns.
+references:
+    - https://app.any.run/
+author: Ali Ahmed
+date: 2026-12-24
+tags:
+    - attack.command_and_control
+    - attack.initial_access
+logsource:
+    category: network_connection
+    product: android
+detection:
+    selection:
+        Image|endswith: '/app_process64'
+        DestinationHostname|endswith: '.pages.dev'
+    condition: selection
+falsepositives:
+    - Legitimate web views or Progressive Web Apps (PWAs) hosted on Cloudflare Pages
+level: medium
