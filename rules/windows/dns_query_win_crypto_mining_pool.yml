@@ -1,0 +1,25 @@
+title: Unauthorized Cryptocurrency Mining Pool DNS Query
+id: 8f3a1c2e-9b4d-4e7a-a1c5-3d2f8e9b0a11
+status: experimental
+description: Detects DNS queries to known Monero and cryptocurrency mining pools used by coinminers such as XMRig.
+references:
+    - https://app.any.run/tasks/94ab7e05-c9e6-4baa-be0a-fd8d850b5900/
+author: Ali Ahmed
+date: 2026-12-24
+tags:
+    - attack.impact
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection:
+        QueryName|endswith:
+            - '.moneroocean.com'
+            - '.nanopool.org'
+            - '.minexmr.com'
+            - '.supportxmr.com'
+            - '.hashvault.pro'
+    condition: selection
+falsepositives:
+    - Authorized cryptocurrency mining activity on dedicated workstations
+level: high
